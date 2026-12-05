@@ -46,4 +46,5 @@ processResources {
 
 tasks.named("jar", Jar).configure {
     archiveClassifier.set("")
+    archiveVersion.set("1.7.10-v${project.version}")
 }
