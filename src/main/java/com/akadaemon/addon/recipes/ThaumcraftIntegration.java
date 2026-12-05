@@ -77,10 +77,28 @@ public class ThaumcraftIntegration {
         registerInfusionRecipes();
     }
 
+    private static CrucibleRecipe addCrucible(String research, ItemStack result,
+                                              String catalyst, AspectList aspects) {
+        if (result == null || result.getItem() == null) {
+            throw new IllegalStateException("Crucible result is null for research: " + research);
+        }
+        if (net.minecraftforge.oredict.OreDictionary.getOres(catalyst).isEmpty()) {
+            AkadaemonAddon.logger.warn(
+                    "Empty OreDictionary catalyst '{}' for research {}", catalyst, research
+            );
+        }
+        return ThaumcraftApi.addCrucibleRecipe(research, result, catalyst, aspects);
+    }
+
     private static void registerCrucibleRecipes() {
-        recMythril = ThaumcraftApi.addCrucibleRecipe("TRY_MYTHRIL", new ItemStack(ingotMythril), "ingotManyullyn", new AspectList().add(Aspect.MAGIC, 16).add(Aspect.ENTROPY, 16));
-        recTitan = ThaumcraftApi.addCrucibleRecipe("TRY_TITAN", new ItemStack(ingotTitan), "ingotCobalt", new AspectList().add(Aspect.MAGIC, 16).add(Aspect.ORDER, 16));
-        recAdamantit = ThaumcraftApi.addCrucibleRecipe("TRY_ADAMANTIT", new ItemStack(ingotAdamantit), "ingotArdite", new AspectList().add(Aspect.MAGIC, 16).add(Aspect.FIRE, 16));
+        recMythril = addCrucible("TRINITY_ALLOYS", new ItemStack(ingotMythril), "ingotManyullyn",
+                new AspectList().add(Aspect.MAGIC, 16).add(Aspect.ENTROPY, 16));
+
+        recTitan = addCrucible("TRINITY_ALLOYS", new ItemStack(ingotTitan), "ingotCobalt",
+                new AspectList().add(Aspect.MAGIC, 16).add(Aspect.ORDER, 16));
+
+        recAdamantit = addCrucible("TRINITY_ALLOYS", new ItemStack(ingotAdamantit), "ingotArdite",
+                new AspectList().add(Aspect.MAGIC, 16).add(Aspect.FIRE, 16));
     }
 
     private static void registerArcaneRecipes() {
@@ -110,10 +128,10 @@ public class ThaumcraftIntegration {
         recWandMan = ThaumcraftApi.addArcaneCraftingRecipe("AKADAEMON_WAND", createWand(WAND_ROD_IRIDIUM, WAND_CAP_MANYULLYN), new AspectList().add(Aspect.ORDER, 65).add(Aspect.ENTROPY, 65).add(Aspect.FIRE, 65).add(Aspect.AIR, 65).add(Aspect.EARTH, 65).add(Aspect.WATER, 65), "  C", " R ", "C  ", 'C', wandCapManyullyn, 'R', wandRodIridium);
 
         ItemStack silverRod = new ItemStack((Item) Item.itemRegistry.getObject("Thaumcraft:WandRod"), 1, 2);
-        recWandSilver = ThaumcraftApi.addArcaneCraftingRecipe("AKADAEMON_WAND_SILVER", createWand((WandRod) WandRod.rods.get("silverwood"), WAND_CAP_MANYULLYN), new AspectList().add(Aspect.ORDER, 45).add(Aspect.ENTROPY, 45).add(Aspect.FIRE, 45).add(Aspect.AIR, 45).add(Aspect.EARTH, 45).add(Aspect.WATER, 45), "  C", " R ", "C  ", 'C', wandCapManyullyn, 'R', silverRod);
+        recWandSilver = ThaumcraftApi.addArcaneCraftingRecipe("AKADAEMON_WAND", createWand((WandRod) WandRod.rods.get("silverwood"), WAND_CAP_MANYULLYN), new AspectList().add(Aspect.ORDER, 45).add(Aspect.ENTROPY, 45).add(Aspect.FIRE, 45).add(Aspect.AIR, 45).add(Aspect.EARTH, 45).add(Aspect.WATER, 45), "  C", " R ", "C  ", 'C', wandCapManyullyn, 'R', silverRod);
 
         ItemStack thaumiumCap = new ItemStack((Item) Item.itemRegistry.getObject("Thaumcraft:WandCap"), 1, 2);
-        recWandThaum = ThaumcraftApi.addArcaneCraftingRecipe("AKADAEMON_WAND_THAUMIUM", createWand(WAND_ROD_IRIDIUM, (WandCap) WandCap.caps.get("thaumium")), new AspectList().add(Aspect.ORDER, 50).add(Aspect.ENTROPY, 50).add(Aspect.FIRE, 50).add(Aspect.AIR, 50).add(Aspect.EARTH, 50).add(Aspect.WATER, 50), "  C", " R ", "C  ", 'C', thaumiumCap, 'R', wandRodIridium);
+        recWandThaum = ThaumcraftApi.addArcaneCraftingRecipe("AKADAEMON_WAND", createWand(WAND_ROD_IRIDIUM, (WandCap) WandCap.caps.get("thaumium")), new AspectList().add(Aspect.ORDER, 50).add(Aspect.ENTROPY, 50).add(Aspect.FIRE, 50).add(Aspect.AIR, 50).add(Aspect.EARTH, 50).add(Aspect.WATER, 50), "  C", " R ", "C  ", 'C', thaumiumCap, 'R', wandRodIridium);
     }
 
     private static void registerInfusionRecipes() {
