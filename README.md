@@ -3,32 +3,32 @@
 ![Minecraft 1.7.10](https://img.shields.io/badge/Minecraft-1.7.10-blue?style=for-the-badge)
 ![Forge](https://img.shields.io/badge/Forge-Required-orange?style=for-the-badge)
 
-**Akadaemon Addon** — это техномагический аддон для Minecraft 1.7.10, выступающий связующим звеном между индустриальными и магическими модификациями.
+**Akadaemon Addon** is a technomagic addon for Minecraft 1.7.10 that acts as a bridge between industrial and magical modifications.
 
 ---
 
-## ⚙️Ключевые системы
-### ⚡Техномагическая архитектура
-Аддон внедряет систему кросс-модовой конвертации ресурсов. Механизмы мода позволяют использовать электрическую мощность (EU) для манипуляций с магическими аспектами и наоборот.
+## ⚙️Key Systems
+### ⚡Technomagic Architecture
+The addon introduces a cross-mod resource conversion system. The mod's machines allow using electric power (EU) to manipulate magical aspects and vice versa.
 
-### ⚡Металлургия и Сплавы (Tinkers' Construct)
-Расширена функциональность плавильни. Новые жидкости и их смеси.
+### ⚡Metallurgy and Alloys (Tinkers' Construct)
+The smeltery's functionality has been expanded. New fluids and their mixtures.
 
-### ⚡Экосистема Baubles и Снаряжения
-Пост-квантовый сет брони через наполнение на алтаре и новые артефакты, дающие пассивные улучшения.
+### ⚡Baubles and Equipment Ecosystem
+Post-quantum armor set via altar infusion and new artifacts that grant passive improvements.
 
-### ⚡Лор и Исследования
-Весь контент интегрирован в Таумономикон через новую вкладку.
+### ⚡Lore and Research
+All content is integrated into the Thaumonomicon via a new tab.
 
-### ⚡Технические особенности
-Поддержка `OreDictionar` для полной совместимости с любыми сторонними сборками и возможность настройки имен ресурсов и баланса предметов через конфиг.
+### ⚡Technical Features
+`OreDictionary` support for full compatibility with any third-party modpacks, and the ability to configure resource names and item balance via the config.
 
 ---
 
-## ⚙️Зависимости
-Для работы мода **обязательно** наличие следующих модификаций:
+## ⚙️Dependencies
+The following modifications are **required** for the mod to work:
 
-| Мод | Рекомендуемая версия |
+| Mod | Recommended Version |
 | :--- | :--- |
 | **IndustrialCraft 2 Exp** | `2.2.827` |
 | **Thaumcraft** | `4.2.3.5` |
@@ -37,10 +37,10 @@
 
 ---
 
-## ⚙️Установка
-1. Скачайте актуальную версию `.jar` файла из раздела [Releases](../../releases).
-2. Поместите файл в папку `/mods/` вашего игрового клиента или сервера.
-3. При первом запуске будет сгенерирован файл конфигурации `config/akadaemon.cfg`
+## ⚙️Installation
+1. Download the latest `.jar` file from the [Releases](../../releases) section.
+2. Place the file into the `/mods/` folder of your game client or server.
+3. On first launch, the configuration file `config/akadaemon.cfg` will be generated.
 
 ---
 
