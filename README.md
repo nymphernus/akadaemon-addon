@@ -2,7 +2,9 @@
 
 ![Minecraft 1.7.10](https://img.shields.io/badge/Minecraft-1.7.10-blue?style=for-the-badge)
 ![Forge](https://img.shields.io/badge/Forge-Required-orange?style=for-the-badge)
-
+<!-- START -->
+**English** | [Русский](./README.ru.md)
+<!-- END -->
 **Akadaemon Addon** is a technomagic addon for Minecraft 1.7.10 that acts as a bridge between industrial and magical modifications.
 
 ---
